@@ -24,7 +24,7 @@ function setMenu(open) {
 }
 
 function buildPreview(c) {
-  const base = '*{box-sizing:border-box}body{margin:0;padding:28px;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:"Noto Sans KR","Malgun Gothic",sans-serif}';
+  const base = '*{box-sizing:border-box}body{margin:0;padding:28px;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:"Noto Sans KR","Malgun Gothic",sans-serif}body>div{min-width:0}';
   const frame = el('iframe', { title: c.nameKo + ' 미리보기' });
   frame.setAttribute('sandbox', 'allow-scripts allow-forms');
   frame.srcdoc = `<!DOCTYPE html><html lang="ko"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>${base}${c.css}</style><body><div>${c.html}</div><script>${c.js}</script></body></html>`;

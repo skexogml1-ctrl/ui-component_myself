@@ -20,6 +20,11 @@ test('id와 num이 겹치지 않는다', () => {
   }
 });
 
+test('UI 요소 32개와 공통 레이어 6개가 모두 있다', () => {
+  const nums = COMPONENTS.map((c) => c.num).sort((a, b) => a - b);
+  for (let n = 1; n <= 38; n++) assert.ok(nums.includes(n), n + '번 누락');
+});
+
 for (const c of COMPONENTS) {
   test(`${c.id}: 필드와 코드가 올바르다`, () => {
     for (const key of ['id', 'name', 'nameKo', 'def', 'desc', 'html', 'css']) assert.ok(c[key], key);

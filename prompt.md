@@ -2,6 +2,8 @@
 
 사용자가 입력한 명령을 원문 그대로 시간순으로 기록한다.
 
+<!-- p:5de5075a-faf2 1ed35a52-ce0b 3cd8664d-2749 ffcae10f-ca3a d4dc7483-70c7 f58ae521-074c 5e82e6df-55fe f4ec3f21-ad00 d2f91a6f-3b6f 96d2ed82-d35b aa7635d7-4e8d 19bd5418-dc98 e83ca2f2-cce2 b2af336a-2bcd 7d4e7e0f-c5d4 -->
+
 ## 2026-12-23
 
 1. `/init`
@@ -17,3 +19,8 @@
 
    이를 바탕으로 /init 을 실행해서 기본적인 CLAUDE.md를 비롯한 초기화 작업 진행하고 CLAUDE.md는 한글로 작성해
 7. 미리보기와 html,css,js탭에 구분이 잘 안돼. 각각의 탭을 구분할수 있도록 시인성을 높여줘
+8. UI 요소 나머지 31개와 공통 레이어 5개를 모두 채워줘
+9. `/fewer-permission-prompts`
+10. CLAUDE.md에 이 내용을 추가해줘
+    프롬프트 기록 훅
+    .claude/settings.local.json에 Stop 훅이 걸려 있어, 세션 종료 시 extract-my-prompts.sh가 이 폴더의 Claude Code 세션에서 사용자가 입력한 프롬프트만 뽑아 Prompt.md에 append한다. settings.local.json은 개인/머신 전용이라 .gitignore 처리돼 있다(커밋되지 않음).

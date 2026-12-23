@@ -14,7 +14,7 @@ UI 컴포넌트를 골라 미리 보고, 코드를 복사해 자기 사이트에
 - 왼쪽 목록에서 항목을 누르면 오른쪽에 컴포넌트명, 정의, 설명이 나오고 그 아래에 미리보기 / HTML / CSS / JS 탭이 나온다. JS가 없는 컴포넌트는 JS 탭을 숨긴다.
 - 코드 탭마다 코드 하이라이트와 복사 버튼이 있다.
 
-화면 뼈대는 동작하며, 컴포넌트는 샘플 2개(Accordion, Toast)만 들어 있다. 진행 상황은 `progress.md`를 본다.
+UI 요소 32개와 공통 레이어 6개가 모두 들어 있다. 진행 상황은 `progress.md`를 본다.
 
 ## 명령
 
@@ -40,6 +40,8 @@ node --test --test-name-pattern="accordion"    # 컴포넌트 하나만 검사
 - `html` + `css` + `js`만 복사해도 동작해야 한다. Tailwind, Lucide 같은 외부 라이브러리와 카탈로그 페이지의 스타일에 의존하지 않는다.
 - 붙여넣는 사이트와 충돌하지 않도록 클래스명에 컴포넌트별 접두사(`acc__head`)를 쓰고, 태그 선택자나 `body`에 직접 스타일을 주지 않는다.
 - 미리보기는 `sandbox="allow-scripts allow-forms"` iframe의 `srcdoc`에서 실행된다. `alert()`/`confirm()`과 `localStorage`는 동작하지 않는다. `position: fixed` 레이어는 iframe 안에 머문다.
+- `js`의 최상위에는 `const`/`let`을 두지 않는다. 여러 컴포넌트를 한 페이지에 붙여넣으면 이름이 충돌한다. `querySelectorAll('.접두사').forEach((root) => { … })`로 감싸거나 고유한 이름의 함수만 둔다.
+- 모달과 시트는 `<dialog>`와 `showModal()`을 쓴다. 포커스 가두기와 Esc 닫기를 브라우저가 처리한다.
 - `js`에 닫는 script 태그 문자열을 넣지 않는다. 미리보기가 깨진다.
 
 ## 참고 자료 (`docs/resource/`)
@@ -64,13 +66,20 @@ node --test --test-name-pattern="accordion"    # 컴포넌트 하나만 검사
 - 권장 방식은 사이트 파일(`index.html`, `assets/`, `data/`)만 `_site`로 복사하는 Actions 워크플로다. 새 사이트 파일이나 폴더는 이 복사 단계에 추가해야 게시된다.
 - 브랜치에서 직접 배포하면 내부 메모를 포함해 선택한 폴더 전체가 공개된다.
 
-`docs/resource/HANDOFF_TEMPLATE.md`는 세션 인계 문서 양식이다. ✅는 증거(명령, `파일:라인`, 테스트 결과)가 있는 항목에만 표시한다.
+세션을 넘길 때는 `/handoff` 스킬(`.claude/skills/handoff/SKILL.md`)로 `.handoff.md`를 만든다. 이 파일도 게시하는 사이트에 포함하지 않는다. `docs/resource/HANDOFF_TEMPLATE.md`는 그 원본 양식이다. ✅는 증거(명령, `파일:라인`, 테스트 결과)가 있는 항목에만 표시한다.
 
 ## 작업 기록
 
-사용자 요청마다 턴을 끝내기 전에 다음을 수행한다.
+사용자 요청마다 턴을 끝내기 전에 `progress.md`에 다음 번호로 한 일과 결과를 한국어로 추가하고, "남은 일" 목록을 갱신한다.
 
-- `prompt.md`의 현재 날짜 아래에 다음 번호로 요청을 원문 그대로 추가한다. 비밀번호나 키 같은 민감한 값은 `[삭제됨]`으로 바꾼다.
-- `progress.md`에 같은 번호로 한 일과 결과를 한국어로 추가하고, "남은 일" 목록을 갱신한다.
+`prompt.md`는 아래 훅이 기록하므로 직접 추가하지 않는다. 훅은 질문까지 모두 기록하므로 12번부터는 두 파일의 번호가 다를 수 있다.
 
 두 파일은 내부 기록이므로 게시하는 사이트에 포함하지 않는다.
+
+## 프롬프트 기록 훅
+
+`.claude/settings.local.json`의 `SessionEnd` 훅이 세션 종료 시 `.claude/hooks/extract-my-prompts.sh`를 실행한다. 이 스크립트는 이 폴더의 Claude Code 세션에서 사용자가 직접 입력한 프롬프트만 뽑아 `prompt.md`에 추가한다. `bash`와 `node`가 필요하다.
+
+- `prompt.md`의 `<!-- p:ID -->` 주석은 중복 기록을 막는 표시다. 지우면 해당 프롬프트가 다시 기록된다.
+- 알려진 형식의 비밀번호와 키는 `[삭제됨]`으로 바뀐다. 모든 형식을 잡지는 못하므로 커밋 전에 `prompt.md`를 확인한다.
+- `settings.local.json`은 개인/머신 전용이라 커밋하지 않는다. 이 컴퓨터에서는 사용자 전역 gitignore가 제외하며, 저장소에는 `.gitignore`가 없다. 다른 컴퓨터에서는 훅을 다시 등록해야 한다.
