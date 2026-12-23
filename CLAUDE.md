@@ -34,3 +34,12 @@ The intended target is GitHub Pages; nothing is configured yet. `docs/resource/G
 - Deploying from a branch serves the whole selected folder publicly, including internal notes.
 
 `docs/resource/HANDOFF_TEMPLATE.md` is the template for session handoff notes; items are marked ✅ only with evidence (command, `file:line` or test result).
+
+## Session log
+
+For every user request, before ending the turn:
+
+- Append the request verbatim to `prompt.md`, under the current date and with the next number. Replace any secret or credential with `[삭제됨]`.
+- Add a row with the same number to `progress.md` (in Korean) saying what was done and the result, and update its "남은 일" list.
+
+Both are internal notes: keep them out of the published site.
